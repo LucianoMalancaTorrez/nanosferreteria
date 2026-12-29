@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import SoloPublico from '@/components/SoloPublico';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Toaster } from 'react-hot-toast';
 import { SITE } from '@/lib/config';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} | Herramientas, Sanitarios y más en Mendoza`,
     template: `%s | ${SITE.name}`,
@@ -46,9 +48,9 @@ export default function RootLayout({
             },
           }}
         />
-        <Header />
+        <SoloPublico><Header /></SoloPublico>
         <main className="flex-1">{children}</main>
-        <Footer />
+        <SoloPublico><Footer /></SoloPublico>
       </body>
     </html>
   );

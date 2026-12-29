@@ -33,3 +33,10 @@ Thumbs.db
 *.log
 npm-debug.log*
 *.tsbuildinfo
+
+# Datos privados (precios mayoristas) y salidas
+frontend/datos/
+firebase-debug.log
+*-debug.log
+.firebase/
+.env*.local

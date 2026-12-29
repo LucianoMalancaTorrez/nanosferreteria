@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { FiHome, FiBox, FiGrid, FiImage, FiUsers, FiFileText, FiFile, FiLogOut, FiMenu } from 'react-icons/fi';
+import { FiHome, FiBox, FiGrid, FiImage, FiUsers, FiFileText, FiFile, FiMail, FiLogOut, FiMenu } from 'react-icons/fi';
 import { useAuth } from '@/hooks/useAuth';
 import { useState } from 'react';
 
@@ -14,23 +14,26 @@ const ADMIN_LINKS = [
   { href: '/admin/banners', label: 'Banners', icon: FiImage },
   { href: '/admin/mayoristas', label: 'Mayoristas', icon: FiUsers },
   { href: '/admin/blog', label: 'Blog', icon: FiFileText },
-  { href: '/admin/catalogo-pdf', label: 'Catálogo PDF', icon: FiFile },
+  { href: '/admin/cotizaciones', label: 'Cotizaciones', icon: FiMail },
+  { href: '/catalogo/imprimir', label: 'Catálogo PDF', icon: FiFile },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, user, logout } = useAuth();
+  const { listo, isAuthenticated, user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const ruta = pathname.replace(/\/$/, '');
+  const esLogin = ruta === '/admin/login';
 
   useEffect(() => {
-    if (pathname === '/admin/login') return;
+    if (!listo || esLogin) return;
     if (!isAuthenticated || user?.rol !== 'ADMIN') {
       router.push('/admin/login');
     }
-  }, [isAuthenticated, user, pathname, router]);
+  }, [listo, isAuthenticated, user, esLogin, router]);
 
-  if (pathname === '/admin/login') return <>{children}</>;
+  if (esLogin) return <>{children}</>;
   if (!isAuthenticated || user?.rol !== 'ADMIN') return null;
 
   return (
@@ -48,7 +51,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {ADMIN_LINKS.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setSidebarOpen(false)}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                pathname === link.href
+                ruta === link.href
                   ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/25'
                   : 'text-slate-400 hover:text-white hover:bg-slate-800'
               }`}>
@@ -60,7 +63,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-800">
           <div className="text-sm text-slate-400 mb-3 px-4">
             <p className="font-medium text-white">{user?.nombre}</p>
-            <p className="text-xs">{user?.email}</p>
+            <p className="text-xs truncate">{user?.email}</p>
           </div>
           <button onClick={() => { logout(); router.push('/'); }}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-400 hover:text-red-300 hover:bg-slate-800 w-full transition-all">
@@ -79,7 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex-1 lg:ml-64">
         <header className="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-30">
           <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 rounded-xl hover:bg-slate-100"><FiMenu size={22} /></button>
-          <h1 className="text-lg font-bold text-navy-600">{ADMIN_LINKS.find(l => l.href === pathname)?.label || 'Admin'}</h1>
+          <h1 className="text-lg font-bold text-navy-600">{ADMIN_LINKS.find(l => l.href === ruta)?.label || 'Admin'}</h1>
           <div className="text-sm text-slate-500">Panel de Administración</div>
         </header>
         <main className="p-6">{children}</main>

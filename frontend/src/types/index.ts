@@ -1,140 +1,86 @@
-export interface Producto {
-  id: number;
+export interface Variacion {
+  id: string;
   nombre: string;
-  slug: string;
-  descripcion: string;
-  categoriaId: number;
-  categoriaNombre: string;
-  categoriaSlug: string;
   precioMinorista: number;
-  precioMayorista: number | null;
+  stock: number;
+  sku: string;
+}
+
+export interface Producto {
+  id: string;
+  slug: string;
+  nombre: string;
+  marca: string;
+  categoriaId: string;
+  descripcion: string;
+  precioMinorista: number;
   cantidadMinimaMayorista: number;
   stock: number;
   sku: string;
-  marca: string;
   activo: boolean;
   destacado: boolean;
-  imagenes: ImagenProducto[];
-  variaciones: VariacionProducto[];
-  createdAt: string;
-  updatedAt: string;
+  imagenes: string[];
+  variaciones: Variacion[];
 }
 
-export interface ImagenProducto {
-  id: number;
-  url: string;
-  altText: string;
-  orden: number;
-  principal: boolean;
-}
-
-export interface VariacionProducto {
-  id: number;
-  nombre: string;
-  precioMinorista: number;
-  precioMayorista: number | null;
-  stock: number;
-  sku: string | null;
-  activo: boolean;
-  orden: number;
+/** Vive en la colección `mayorista`, que solo leen mayoristas aprobados y el admin. */
+export interface PrecioMayorista {
+  precio: number | null;
+  variaciones: Record<string, number>;
 }
 
 export interface Categoria {
-  id: number;
+  id: string;
   nombre: string;
-  slug: string;
   descripcion: string;
-  imagenUrl: string;
-  categoriaPadreId: number | null;
-  categoriaPadreNombre: string | null;
-  activo: boolean;
-  subcategorias: Categoria[];
-  productCount: number;
 }
 
 export interface Usuario {
-  id: number;
+  id: string;
   nombre: string;
   apellido: string;
   email: string;
   telefono: string;
   empresa: string;
   cuit: string;
-  rol: 'ADMIN' | 'MAYORISTA' | 'CLIENTE';
+  rol: 'ADMIN' | 'MAYORISTA';
   aprobado: boolean;
-  createdAt: string;
 }
 
 export interface Banner {
-  id: number;
+  id: string;
   titulo: string;
   subtitulo: string;
   imagenUrl: string;
   link: string;
   orden: number;
   activo: boolean;
-  fechaInicio: string;
-  fechaFin: string;
-  createdAt: string;
 }
 
 export interface BlogPost {
-  id: number;
-  titulo: string;
+  id: string;
   slug: string;
+  titulo: string;
   contenido: string;
   imagenUrl: string;
   metaDescription: string;
   publicado: boolean;
-  autorNombre: string;
-  publishedAt: string;
-  createdAt: string;
-  updatedAt: string;
+  fecha: string;
 }
 
-export interface Sucursal {
-  id: number;
+export interface Cotizacion {
+  id: string;
   nombre: string;
-  direccion: string;
-  telefono: string;
-  whatsapp: string;
-  horarios: string;
-  googleMapsUrl: string;
-  latitud: number;
-  longitud: number;
-  principal: boolean;
-}
-
-export interface PageResponse<T> {
-  content: T[];
-  page: number;
-  size: number;
-  totalElements: number;
-  totalPages: number;
-  first: boolean;
-  last: boolean;
-}
-
-export interface AuthResponse {
-  token: string;
-  refreshToken: string;
   email: string;
-  nombre: string;
-  rol: string;
-  expiresIn: number;
+  telefono: string;
+  materiales: string;
+  mensaje: string;
+  leida: boolean;
+  creado?: { toDate: () => Date };
 }
 
 export interface CartItem {
   producto: Producto;
   cantidad: number;
-  /** Variación seleccionada (null = producto sin variación o precio base) */
-  variacion?: VariacionProducto | null;
-  /** Precio efectivo al momento de agregar al carrito */
-  precioEfectivo: number;
-}
-
-export interface DashboardStats {
-  totalProductos: number;
-  totalCategorias: number;
-  mayoristasPendientes: number;
+  variacion: Variacion | null;
 }

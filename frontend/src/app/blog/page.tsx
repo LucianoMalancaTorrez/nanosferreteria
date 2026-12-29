@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FiCalendar, FiUser } from 'react-icons/fi';
-import api from '@/lib/api';
-import type { BlogPost, PageResponse } from '@/types';
+import { FiCalendar } from 'react-icons/fi';
+import { getBlog } from '@/lib/datos';
+import type { BlogPost } from '@/types';
 import { getImageUrl, truncate } from '@/lib/utils';
 
 export default function BlogPage() {
@@ -12,8 +12,8 @@ export default function BlogPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get<PageResponse<BlogPost>>('/api/blog?page=0&size=20')
-      .then((data) => setPosts(data.content))
+    getBlog()
+      .then(setPosts)
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
@@ -49,8 +49,8 @@ export default function BlogPage() {
               </div>
               <div className="p-5">
                 <div className="flex items-center gap-4 text-xs text-slate-500 mb-3">
-                  {post.autorNombre && <span className="flex items-center gap-1"><FiUser size={12} />{post.autorNombre}</span>}
-                  {post.publishedAt && <span className="flex items-center gap-1"><FiCalendar size={12} />{new Date(post.publishedAt).toLocaleDateString('es-AR')}</span>}
+                  
+                  {post.fecha && <span className="flex items-center gap-1"><FiCalendar size={12} />{new Date(post.fecha).toLocaleDateString('es-AR')}</span>}
                 </div>
                 <h2 className="text-lg font-bold text-navy-600 group-hover:text-primary-600 transition-colors line-clamp-2">
                   {post.titulo}

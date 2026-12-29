@@ -1,0 +1,1129 @@
+{
+ "categorias": [
+  {
+   "id": "herramientas-electricas",
+   "nombre": "Herramientas Eléctricas",
+   "descripcion": "Fresadoras, sierras, aspiradoras y más"
+  },
+  {
+   "id": "herramientas-manuales",
+   "nombre": "Herramientas Manuales",
+   "descripcion": "Pinzas, llaves, martillos y medición"
+  },
+  {
+   "id": "pinturas-y-adhesivos",
+   "nombre": "Pinturas y Adhesivos",
+   "descripcion": "Siliconas, masillas, espumas y solventes"
+  },
+  {
+   "id": "automotor",
+   "nombre": "Automotor",
+   "descripcion": "Cuidado y mantenimiento del vehículo"
+  },
+  {
+   "id": "gas-y-calefaccion",
+   "nombre": "Gas y Calefacción",
+   "descripcion": "Anafes, cocinas y pantallas"
+  },
+  {
+   "id": "jardin",
+   "nombre": "Jardín",
+   "descripcion": "Poda y desmalezado"
+  },
+  {
+   "id": "seguridad-y-soldadura",
+   "nombre": "Seguridad y Soldadura",
+   "descripcion": "Protección personal"
+  },
+  {
+   "id": "construccion",
+   "nombre": "Construcción",
+   "descripcion": "Escaleras y albañilería"
+  }
+ ],
+ "productos": [
+  {
+   "id": "arranca-motores-en-aerosol-440-cc",
+   "slug": "arranca-motores-en-aerosol-440-cc",
+   "nombre": "Arranca motores en aerosol 440 cc",
+   "marca": "K78",
+   "categoriaId": "automotor",
+   "descripcion": "Spray de arranque instantáneo para motores nafteros y diésel. Facilita el encendido en frío.",
+   "precioMinorista": 15226,
+   "stock": 3,
+   "sku": "3207",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/arranca-motores-en-aerosol-440-cc.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "infla-y-sella-neumaticos-427-cc",
+   "slug": "infla-y-sella-neumaticos-427-cc",
+   "nombre": "Infla y sella neumáticos 427 cc",
+   "marca": "K78",
+   "categoriaId": "automotor",
+   "descripcion": "Repara y vuelve a inflar un neumático pinchado en el acto, con o sin cámara.",
+   "precioMinorista": 20975,
+   "stock": 14,
+   "sku": "3340",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/infla-y-sella-neumaticos-427-cc.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "guantes-de-aramida-para-alta-temperatura-400-c",
+   "slug": "guantes-de-aramida-para-alta-temperatura-400-c",
+   "nombre": "Guantes de aramida para alta temperatura 400 °C",
+   "marca": "Lüsqtoff",
+   "categoriaId": "seguridad-y-soldadura",
+   "descripcion": "Guantes tejidos de aramida para manipular piezas calientes hasta 400 °C.",
+   "precioMinorista": 35566,
+   "stock": 25,
+   "sku": "3777",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/guantes-de-aramida-para-alta-temperatura-400-c.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "fresadora-1400-w-frl1400-9",
+   "slug": "fresadora-1400-w-frl1400-9",
+   "nombre": "Fresadora 1400 W FRL1400-9",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-electricas",
+   "descripcion": "Fresadora de inmersión de 1400 W para rebajes, molduras y perfilados en madera.",
+   "precioMinorista": 265921,
+   "stock": 36,
+   "sku": "3552",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/fresadora-1400-w-frl1400-9.webp",
+    "/productos/fresadora-1400-w-frl1400-9-2.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pistola-tolva-para-revoque-y-revestimiento-lc-06",
+   "slug": "pistola-tolva-para-revoque-y-revestimiento-lc-06",
+   "nombre": "Pistola tolva para revoque y revestimiento LC-06",
+   "marca": "Lüsqtoff",
+   "categoriaId": "construccion",
+   "descripcion": "Tolva neumática para proyectar revoques y revestimientos de forma pareja y rápida.",
+   "precioMinorista": 75084,
+   "stock": 10,
+   "sku": "3084",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pistola-tolva-para-revoque-y-revestimiento-lc-06.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "aspiradora-para-polvo-y-liquidos-1200-w",
+   "slug": "aspiradora-para-polvo-y-liquidos-1200-w",
+   "nombre": "Aspiradora para polvo y líquidos 1200 W",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-electricas",
+   "descripcion": "Aspiradora de taller con tanque, manguera y accesorios. Aspira polvo, viruta y líquidos.",
+   "precioMinorista": 119900,
+   "stock": 21,
+   "sku": "NF-006",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/aspiradora-para-polvo-y-liquidos-1200-w.webp",
+    "/productos/aspiradora-para-polvo-y-liquidos-1200-w-2.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "calibre-vernier-150-mm-l7002",
+   "slug": "calibre-vernier-150-mm-l7002",
+   "nombre": "Calibre vernier 150 mm L7002",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Calibre analógico de acero inoxidable para medir exteriores, interiores y profundidad.",
+   "precioMinorista": 35269,
+   "stock": 32,
+   "sku": "1203",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/calibre-vernier-150-mm-l7002.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "sierra-ingletadora-1200-w-lqi1200",
+   "slug": "sierra-ingletadora-1200-w-lqi1200",
+   "nombre": "Sierra ingletadora 1200 W LQI1200",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-electricas",
+   "descripcion": "Sierra ingletadora de banco con base giratoria e inclinación para cortes precisos en ángulo.",
+   "precioMinorista": 289900,
+   "stock": 6,
+   "sku": "NF-008",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/sierra-ingletadora-1200-w-lqi1200.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pistola-encoladora-80-w-pei-e80w",
+   "slug": "pistola-encoladora-80-w-pei-e80w",
+   "nombre": "Pistola encoladora 80 W PEI-E80W",
+   "marca": "Vonne",
+   "categoriaId": "herramientas-electricas",
+   "descripcion": "Pistola para barras de silicona de 11,2 mm. Ideal para reparaciones, hobbies y manualidades.",
+   "precioMinorista": 20647,
+   "stock": 17,
+   "sku": "3782",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pistola-encoladora-80-w-pei-e80w.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "tenaza-de-armador-medio-corte-12-l4074",
+   "slug": "tenaza-de-armador-medio-corte-12-l4074",
+   "nombre": "Tenaza de armador medio corte 12\" L4074",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Tenaza para atar y cortar alambre en armaduras de hierro.",
+   "precioMinorista": 15577,
+   "stock": 28,
+   "sku": "3233",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/tenaza-de-armador-medio-corte-12-l4074.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "caja-plastica-para-herramientas-13-chp-13p",
+   "slug": "caja-plastica-para-herramientas-13-chp-13p",
+   "nombre": "Caja plástica para herramientas 13\" CHP-13P",
+   "marca": "Pretul",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Caja de 33 x 18 x 13 cm con bandeja interior y broche de seguridad.",
+   "precioMinorista": 11756,
+   "stock": 39,
+   "sku": "3242",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/caja-plastica-para-herramientas-13-chp-13p.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pistola-aplicadora-de-silicona-9-l7170",
+   "slug": "pistola-aplicadora-de-silicona-9-l7170",
+   "nombre": "Pistola aplicadora de silicona 9\" L7170",
+   "marca": "Lüsqtoff",
+   "categoriaId": "pinturas-y-adhesivos",
+   "descripcion": "Aplicador para cartuchos de silicona y selladores, con estructura reforzada.",
+   "precioMinorista": 14696,
+   "stock": 13,
+   "sku": "3148",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pistola-aplicadora-de-silicona-9-l7170.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "guantes-de-descarne-para-soldador",
+   "slug": "guantes-de-descarne-para-soldador",
+   "nombre": "Guantes de descarne para soldador",
+   "marca": "Lüsqtoff",
+   "categoriaId": "seguridad-y-soldadura",
+   "descripcion": "Guantes largos de cuero descarne para soldadura y trabajos pesados.",
+   "precioMinorista": 16301,
+   "stock": 24,
+   "sku": "3759",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/guantes-de-descarne-para-soldador.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "silicona-en-cartucho-280-ml",
+   "slug": "silicona-en-cartucho-280-ml",
+   "nombre": "Silicona en cartucho 280 ml",
+   "marca": "Lüsqtoff",
+   "categoriaId": "pinturas-y-adhesivos",
+   "descripcion": "Sellador de silicona para juntas en vidrio, aluminio, sanitarios y construcción.",
+   "precioMinorista": 3112,
+   "stock": 34,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/silicona-en-cartucho-280-ml.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "Acética transparente",
+     "precioMinorista": 3112,
+     "stock": 26,
+     "sku": "3195"
+    },
+    {
+     "id": "v2",
+     "nombre": "Neutra transparente",
+     "precioMinorista": 6224,
+     "stock": 8,
+     "sku": "1027"
+    }
+   ]
+  },
+  {
+   "id": "pistola-de-aire-para-limpieza-de-motores-900-cc",
+   "slug": "pistola-de-aire-para-limpieza-de-motores-900-cc",
+   "nombre": "Pistola de aire para limpieza de motores 900 cc",
+   "marca": "Truper",
+   "categoriaId": "automotor",
+   "descripcion": "Pistola neumática con vaso de acero y varilla de 20 cm para lavar motores y lugares difíciles.",
+   "precioMinorista": 37438,
+   "stock": 9,
+   "sku": "436",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pistola-de-aire-para-limpieza-de-motores-900-cc.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pantalla-calefactora-a-gas-envasado",
+   "slug": "pantalla-calefactora-a-gas-envasado",
+   "nombre": "Pantalla calefactora a gas envasado",
+   "marca": "Brogas",
+   "categoriaId": "gas-y-calefaccion",
+   "descripcion": "Pantalla infrarroja con válvula para garrafa. Calor inmediato para talleres y galpones.",
+   "precioMinorista": 75540,
+   "stock": 39,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pantalla-calefactora-a-gas-envasado.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "1500 kcal/h",
+     "precioMinorista": 75540,
+     "stock": 17,
+     "sku": "3698"
+    },
+    {
+     "id": "v2",
+     "nombre": "3000 kcal/h",
+     "precioMinorista": 99326,
+     "stock": 22,
+     "sku": "3699"
+    }
+   ]
+  },
+  {
+   "id": "espuma-de-poliuretano-expandido",
+   "slug": "espuma-de-poliuretano-expandido",
+   "nombre": "Espuma de poliuretano expandido",
+   "marca": "Lüsqtoff",
+   "categoriaId": "pinturas-y-adhesivos",
+   "descripcion": "Espuma para sellar, rellenar y aislar. Adhiere sobre hormigón, madera, metal y yeso.",
+   "precioMinorista": 7706,
+   "stock": 41,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/espuma-de-poliuretano-expandido.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "300 ml",
+     "precioMinorista": 7706,
+     "stock": 24,
+     "sku": "2907"
+    },
+    {
+     "id": "v2",
+     "nombre": "500 ml",
+     "precioMinorista": 9188,
+     "stock": 6,
+     "sku": "3320"
+    },
+    {
+     "id": "v3",
+     "nombre": "750 ml",
+     "precioMinorista": 11411,
+     "stock": 11,
+     "sku": "3321"
+    }
+   ]
+  },
+  {
+   "id": "minitorno-con-accesorios-hmt001",
+   "slug": "minitorno-con-accesorios-hmt001",
+   "nombre": "Minitorno con accesorios HMT001",
+   "marca": "Hamilton",
+   "categoriaId": "herramientas-electricas",
+   "descripcion": "Minitorno con eje flexible y juego de accesorios para cortar, pulir, lijar y grabar.",
+   "precioMinorista": 128434,
+   "stock": 5,
+   "sku": "388",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/minitorno-con-accesorios-hmt001.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "aceitera-metalica",
+   "slug": "aceitera-metalica",
+   "nombre": "Aceitera metálica",
+   "marca": "Lüsqtoff",
+   "categoriaId": "automotor",
+   "descripcion": "Aceitera de gatillo para lubricar en lugares de difícil acceso.",
+   "precioMinorista": 6543,
+   "stock": 35,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/aceitera-metalica.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "250 ml",
+     "precioMinorista": 6543,
+     "stock": 15,
+     "sku": "3655"
+    },
+    {
+     "id": "v2",
+     "nombre": "350 ml flexible",
+     "precioMinorista": 11777,
+     "stock": 20,
+     "sku": "416"
+    }
+   ]
+  },
+  {
+   "id": "mascara-fotosensible-para-soldar",
+   "slug": "mascara-fotosensible-para-soldar",
+   "nombre": "Máscara fotosensible para soldar",
+   "marca": "Duca",
+   "categoriaId": "seguridad-y-soldadura",
+   "descripcion": "Careta con filtro automático que oscurece al iniciar el arco. Liviana y regulable.",
+   "precioMinorista": 36501,
+   "stock": 27,
+   "sku": "3336",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/mascara-fotosensible-para-soldar.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "discos-de-corte-plano-115-mm",
+   "slug": "discos-de-corte-plano-115-mm",
+   "nombre": "Discos de corte plano 115 mm",
+   "marca": "Hamilton",
+   "categoriaId": "construccion",
+   "descripcion": "Discos abrasivos para corte de metal y acero inoxidable.",
+   "precioMinorista": 792,
+   "stock": 54,
+   "sku": "",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/discos-de-corte-plano-115-mm.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "1,0 mm unidad",
+     "precioMinorista": 792,
+     "stock": 6,
+     "sku": "926"
+    },
+    {
+     "id": "v2",
+     "nombre": "1,0 mm lata x50",
+     "precioMinorista": 35866,
+     "stock": 11,
+     "sku": "927"
+    },
+    {
+     "id": "v3",
+     "nombre": "1,6 mm unidad",
+     "precioMinorista": 841,
+     "stock": 16,
+     "sku": "928"
+    },
+    {
+     "id": "v4",
+     "nombre": "1,6 mm lata x50",
+     "precioMinorista": 37309,
+     "stock": 21,
+     "sku": "929"
+    }
+   ]
+  },
+  {
+   "id": "tijera-de-poda-a-dos-manos-60-cm-l9050",
+   "slug": "tijera-de-poda-a-dos-manos-60-cm-l9050",
+   "nombre": "Tijera de poda a dos manos 60 cm L9050",
+   "marca": "Lüsqtoff",
+   "categoriaId": "jardin",
+   "descripcion": "Hoja de acero al carbono y mangos tubulares con tope amortiguador.",
+   "precioMinorista": 33590,
+   "stock": 12,
+   "sku": "3444",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/tijera-de-poda-a-dos-manos-60-cm-l9050.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "kit-de-lavado-y-detailing-para-autos",
+   "slug": "kit-de-lavado-y-detailing-para-autos",
+   "nombre": "Kit de lavado y detailing para autos",
+   "marca": "Lüsqtoff",
+   "categoriaId": "automotor",
+   "descripcion": "Bolso con guantes de microfibra, paños, cepillos y aplicadores para lavar y lustrar.",
+   "precioMinorista": 39900,
+   "stock": 23,
+   "sku": "NF-023",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/kit-de-lavado-y-detailing-para-autos.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "cortador-de-tubo-de-cobre-hasta-1-1-8",
+   "slug": "cortador-de-tubo-de-cobre-hasta-1-1-8",
+   "nombre": "Cortador de tubo de cobre hasta 1 1/8\"",
+   "marca": "Pretul",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Cortatubo para cobre, bronce y aluminio con removedor de rebabas.",
+   "precioMinorista": 19380,
+   "stock": 34,
+   "sku": "2427",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/cortador-de-tubo-de-cobre-hasta-1-1-8.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pano-de-lana-para-pulir-7",
+   "slug": "pano-de-lana-para-pulir-7",
+   "nombre": "Paño de lana para pulir 7\"",
+   "marca": "Lumar",
+   "categoriaId": "automotor",
+   "descripcion": "Bonete de lana con cordón para lustrar y pulir pintura.",
+   "precioMinorista": 8595,
+   "stock": 8,
+   "sku": "3638",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pano-de-lana-para-pulir-7.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "cocina-portatil-a-cartucho-465-ne",
+   "slug": "cocina-portatil-a-cartucho-465-ne",
+   "nombre": "Cocina portátil a cartucho 465-NE",
+   "marca": "Brogas",
+   "categoriaId": "gas-y-calefaccion",
+   "descripcion": "Anafe de una hornalla a cartucho de butano, con valija de transporte.",
+   "precioMinorista": 58231,
+   "stock": 19,
+   "sku": "3131",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/cocina-portatil-a-cartucho-465-ne.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "calentador-anafe-a-gas-para-garrafa",
+   "slug": "calentador-anafe-a-gas-para-garrafa",
+   "nombre": "Calentador anafe a gas para garrafa",
+   "marca": "Brogas",
+   "categoriaId": "gas-y-calefaccion",
+   "descripcion": "Anafe galvanizado que se enrosca sobre la garrafa. Ideal para camping.",
+   "precioMinorista": 14249,
+   "stock": 30,
+   "sku": "2601",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/calentador-anafe-a-gas-para-garrafa.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "masilla-poliester-universal-formula",
+   "slug": "masilla-poliester-universal-formula",
+   "nombre": "Masilla poliéster universal Fórmula",
+   "marca": "Zeocar",
+   "categoriaId": "pinturas-y-adhesivos",
+   "descripcion": "Masilla poliéster de dos componentes para chapa y carrocería.",
+   "precioMinorista": 10504,
+   "stock": 66,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/masilla-poliester-universal-formula.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "1/2 kg",
+     "precioMinorista": 10504,
+     "stock": 9,
+     "sku": "1220"
+    },
+    {
+     "id": "v2",
+     "nombre": "1 kg",
+     "precioMinorista": 16547,
+     "stock": 14,
+     "sku": "1221"
+    },
+    {
+     "id": "v3",
+     "nombre": "2,5 kg",
+     "precioMinorista": 31133,
+     "stock": 19,
+     "sku": "1222"
+    },
+    {
+     "id": "v4",
+     "nombre": "4 kg",
+     "precioMinorista": 42759,
+     "stock": 24,
+     "sku": "1223"
+    }
+   ]
+  },
+  {
+   "id": "maza-de-albanil-con-mango-de-fibra",
+   "slug": "maza-de-albanil-con-mango-de-fibra",
+   "nombre": "Maza de albañil con mango de fibra",
+   "marca": "Lüsqtoff",
+   "categoriaId": "construccion",
+   "descripcion": "Cabeza de acero forjado y mango antideslizante.",
+   "precioMinorista": 18370,
+   "stock": 63,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/maza-de-albanil-con-mango-de-fibra.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "1000 g",
+     "precioMinorista": 18370,
+     "stock": 16,
+     "sku": "3605"
+    },
+    {
+     "id": "v2",
+     "nombre": "1250 g",
+     "precioMinorista": 22778,
+     "stock": 21,
+     "sku": "3606"
+    },
+    {
+     "id": "v3",
+     "nombre": "1500 g",
+     "precioMinorista": 23807,
+     "stock": 26,
+     "sku": "3607"
+    }
+   ]
+  },
+  {
+   "id": "lentes-de-seguridad-ahumados",
+   "slug": "lentes-de-seguridad-ahumados",
+   "nombre": "Lentes de seguridad ahumados",
+   "marca": "Lüsqtoff",
+   "categoriaId": "seguridad-y-soldadura",
+   "descripcion": "Antiparras envolventes que pueden usarse sobre anteojos recetados.",
+   "precioMinorista": 2282,
+   "stock": 26,
+   "sku": "3322",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/lentes-de-seguridad-ahumados.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "escalera-multifuncion-4x4-le400",
+   "slug": "escalera-multifuncion-4x4-le400",
+   "nombre": "Escalera multifunción 4x4 LE400",
+   "marca": "Lüsqtoff",
+   "categoriaId": "construccion",
+   "descripcion": "Escalera articulada de aluminio: tijera, apoyo o andamio con plataformas.",
+   "precioMinorista": 281563,
+   "stock": 37,
+   "sku": "3299",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/escalera-multifuncion-4x4-le400.webp",
+    "/productos/escalera-multifuncion-4x4-le400-2.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pinza-pico-de-loro",
+   "slug": "pinza-pico-de-loro",
+   "nombre": "Pinza pico de loro",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Pinza ajustable de cromo vanadio.",
+   "precioMinorista": 14339,
+   "stock": 33,
+   "sku": "",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pinza-pico-de-loro.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "10\"",
+     "precioMinorista": 14339,
+     "stock": 14,
+     "sku": "3174"
+    },
+    {
+     "id": "v2",
+     "nombre": "12\"",
+     "precioMinorista": 20574,
+     "stock": 19,
+     "sku": "3175"
+    }
+   ]
+  },
+  {
+   "id": "juego-de-6-destornilladores-dj02",
+   "slug": "juego-de-6-destornilladores-dj02",
+   "nombre": "Juego de 6 destornilladores DJ02",
+   "marca": "Hamilton",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Tres planos y tres Phillips con mango ergonómico y soporte.",
+   "precioMinorista": 31979,
+   "stock": 22,
+   "sku": "887",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/juego-de-6-destornilladores-dj02.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pasta-para-pulir",
+   "slug": "pasta-para-pulir",
+   "nombre": "Pasta para pulir",
+   "marca": "Zeocar",
+   "categoriaId": "automotor",
+   "descripcion": "Pasta para eliminar rayas y devolver el brillo a la pintura.",
+   "precioMinorista": 13086,
+   "stock": 30,
+   "sku": "",
+   "activo": true,
+   "destacado": true,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pasta-para-pulir.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "Fina 480 cc",
+     "precioMinorista": 13086,
+     "stock": 5,
+     "sku": "1217"
+    },
+    {
+     "id": "v2",
+     "nombre": "Fina 1000 cc",
+     "precioMinorista": 23116,
+     "stock": 10,
+     "sku": "1218"
+    },
+    {
+     "id": "v3",
+     "nombre": "Gruesa 480 cc",
+     "precioMinorista": 13086,
+     "stock": 15,
+     "sku": "1219"
+    }
+   ]
+  },
+  {
+   "id": "destornillador-buscapolo-l6750",
+   "slug": "destornillador-buscapolo-l6750",
+   "nombre": "Destornillador buscapolo L6750",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Probador de tensión de 100 a 500 V con punta plana.",
+   "precioMinorista": 2575,
+   "stock": 7,
+   "sku": "3555",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/destornillador-buscapolo-l6750.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "pano-de-microfibra-40-x-40-cm",
+   "slug": "pano-de-microfibra-40-x-40-cm",
+   "nombre": "Paño de microfibra 40 x 40 cm",
+   "marca": "3D",
+   "categoriaId": "automotor",
+   "descripcion": "Paño suave para secado y lustre sin rayar.",
+   "precioMinorista": 7228,
+   "stock": 18,
+   "sku": "2353",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/pano-de-microfibra-40-x-40-cm.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "llave-combinada-milimetrica",
+   "slug": "llave-combinada-milimetrica",
+   "nombre": "Llave combinada milimétrica",
+   "marca": "Kuper",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Llave de boca y estriada en acero cromado.",
+   "precioMinorista": 2439,
+   "stock": 65,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/llave-combinada-milimetrica.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "8 mm",
+     "precioMinorista": 2439,
+     "stock": 26,
+     "sku": "2520"
+    },
+    {
+     "id": "v2",
+     "nombre": "10 mm",
+     "precioMinorista": 2887,
+     "stock": 8,
+     "sku": "2529"
+    },
+    {
+     "id": "v3",
+     "nombre": "11 mm",
+     "precioMinorista": 3111,
+     "stock": 13,
+     "sku": "2504"
+    },
+    {
+     "id": "v4",
+     "nombre": "12 mm",
+     "precioMinorista": 3613,
+     "stock": 18,
+     "sku": "2521"
+    }
+   ]
+  },
+  {
+   "id": "thinner-1-litro",
+   "slug": "thinner-1-litro",
+   "nombre": "Thinner 1 litro",
+   "marca": "Genérico",
+   "categoriaId": "pinturas-y-adhesivos",
+   "descripcion": "Diluyente para pinturas y limpieza de herramientas.",
+   "precioMinorista": 4900,
+   "stock": 3,
+   "sku": "NF-038",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/thinner-1-litro.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "tanza-para-desmalezadora-rollo-1-kg",
+   "slug": "tanza-para-desmalezadora-rollo-1-kg",
+   "nombre": "Tanza para desmalezadora rollo 1 kg",
+   "marca": "Lüsqtoff",
+   "categoriaId": "jardin",
+   "descripcion": "Nylon de alta resistencia para bordeadoras y motoguadañas.",
+   "precioMinorista": 31120,
+   "stock": 39,
+   "sku": "",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/tanza-para-desmalezadora-rollo-1-kg.webp"
+   ],
+   "variaciones": [
+    {
+     "id": "v1",
+     "nombre": "Redonda 2,0 mm amarilla",
+     "precioMinorista": 31120,
+     "stock": 17,
+     "sku": "3592"
+    },
+    {
+     "id": "v2",
+     "nombre": "Cuadrada 2,4 mm naranja",
+     "precioMinorista": 31120,
+     "stock": 22,
+     "sku": "3591"
+    }
+   ]
+  },
+  {
+   "id": "estopa-blanca-de-lustre-300-g",
+   "slug": "estopa-blanca-de-lustre-300-g",
+   "nombre": "Estopa blanca de lustre 300 g",
+   "marca": "Lumar",
+   "categoriaId": "automotor",
+   "descripcion": "Estopa para limpieza y lustrado.",
+   "precioMinorista": 2407,
+   "stock": 25,
+   "sku": "2437",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/estopa-blanca-de-lustre-300-g.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "aguarras-mineral-1-litro",
+   "slug": "aguarras-mineral-1-litro",
+   "nombre": "Aguarrás mineral 1 litro",
+   "marca": "Genérico",
+   "categoriaId": "pinturas-y-adhesivos",
+   "descripcion": "Solvente para esmaltes sintéticos y barnices.",
+   "precioMinorista": 4500,
+   "stock": 36,
+   "sku": "NF-041",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/aguarras-mineral-1-litro.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "juego-de-6-mechas-de-acero-rapido-2-a-8-mm",
+   "slug": "juego-de-6-mechas-de-acero-rapido-2-a-8-mm",
+   "nombre": "Juego de 6 mechas de acero rápido 2 a 8 mm",
+   "marca": "Lüsqtoff",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Mechas HSS para metal en medidas 2, 3, 4, 5, 6 y 8 mm.",
+   "precioMinorista": 15560,
+   "stock": 10,
+   "sku": "3447",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/juego-de-6-mechas-de-acero-rapido-2-a-8-mm.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "tijera-para-ramas-52-cm",
+   "slug": "tijera-para-ramas-52-cm",
+   "nombre": "Tijera para ramas 52 cm",
+   "marca": "Pretul",
+   "categoriaId": "jardin",
+   "descripcion": "Tijera de dos manos con mangos de madera.",
+   "precioMinorista": 37970,
+   "stock": 21,
+   "sku": "3443",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/tijera-para-ramas-52-cm.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "juego-de-3-cepillos-para-taladro",
+   "slug": "juego-de-3-cepillos-para-taladro",
+   "nombre": "Juego de 3 cepillos para taladro",
+   "marca": "Pretul",
+   "categoriaId": "automotor",
+   "descripcion": "Cepillos con encastre de 1/4\" para limpieza profunda.",
+   "precioMinorista": 27801,
+   "stock": 32,
+   "sku": "3091",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/juego-de-3-cepillos-para-taladro.webp"
+   ],
+   "variaciones": []
+  },
+  {
+   "id": "martillo-galponero-16-oz-mango-de-fibra",
+   "slug": "martillo-galponero-16-oz-mango-de-fibra",
+   "nombre": "Martillo galponero 16 oz mango de fibra",
+   "marca": "Truper",
+   "categoriaId": "herramientas-manuales",
+   "descripcion": "Cabeza forjada y mango con sistema antivibración.",
+   "precioMinorista": 18900,
+   "stock": 6,
+   "sku": "NF-045",
+   "activo": true,
+   "destacado": false,
+   "cantidadMinimaMayorista": 6,
+   "imagenes": [
+    "/productos/martillo-galponero-16-oz-mango-de-fibra.webp"
+   ],
+   "variaciones": []
+  }
+ ],
+ "banners": [
+  {
+   "id": "obra-y-hogar",
+   "titulo": "Todo para tu obra y tu hogar",
+   "subtitulo": "Herramientas, pinturas, gas y cuidado del auto en un solo lugar",
+   "imagenUrl": "/productos/banner-k78.webp",
+   "link": "/catalogo",
+   "orden": 1,
+   "activo": true
+  },
+  {
+   "id": "herramientas-electricas",
+   "titulo": "Herramientas eléctricas",
+   "subtitulo": "Fresadoras, sierras, aspiradoras y minitornos",
+   "imagenUrl": "/productos/aspiradora-para-polvo-y-liquidos-1200-w.webp",
+   "link": "/catalogo?categoria=herramientas-electricas",
+   "orden": 2,
+   "activo": true
+  }
+ ],
+ "blog": [
+  {
+   "id": "como-elegir-una-sierra-ingletadora",
+   "slug": "como-elegir-una-sierra-ingletadora",
+   "titulo": "Cómo elegir una sierra ingletadora",
+   "metaDescription": "Potencia, diámetro de disco y ángulos: en qué fijarse antes de comprar.",
+   "contenido": "Antes de elegir, pensá qué vas a cortar.\n\nPara molduras y listones alcanza con un equipo compacto. Para tirantes conviene más potencia y un disco de mayor diámetro.\n\nRevisá también que la base gire con topes marcados y que tenga bolsa para el aserrín.",
+   "imagenUrl": "/productos/sierra-ingletadora-1200-w-lqi1200.webp",
+   "publicado": true,
+   "fecha": "2026-12-20T12:00:00.000Z"
+  },
+  {
+   "id": "cuidado-de-la-pintura-del-auto",
+   "slug": "cuidado-de-la-pintura-del-auto",
+   "titulo": "Cuidado de la pintura del auto en 4 pasos",
+   "metaDescription": "Lavar, secar, pulir y proteger sin rayar.",
+   "contenido": "1. Lavá a la sombra con guante de microfibra.\n\n2. Secá con un paño limpio, sin frotar en seco.\n\n3. Pulí las rayas con pasta fina.\n\n4. Terminá con un paño suave para sacar brillo.",
+   "imagenUrl": "/productos/kit-de-lavado-y-detailing-para-autos.webp",
+   "publicado": true,
+   "fecha": "2026-12-10T12:00:00.000Z"
+  }
+ ]
+}

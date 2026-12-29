@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { FiSend, FiCheckCircle } from 'react-icons/fi';
-import api from '@/lib/api';
+import { crearCotizacion } from '@/lib/datos';
 import toast from 'react-hot-toast';
 
 export default function CotizadorPage() {
@@ -14,7 +14,7 @@ export default function CotizadorPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await api.post('/api/cotizaciones', form);
+      await crearCotizacion(form);
       setSent(true);
       toast.success('Cotización enviada');
     } catch (err: any) {
@@ -43,26 +43,26 @@ export default function CotizadorPage() {
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="text-sm font-medium text-slate-700 mb-1 block">Nombre completo *</label>
-            <input type="text" value={form.nombre} onChange={(e) => setForm({...form, nombre: e.target.value})} className="input-field" required />
+            <input type="text" value={form.nombre} maxLength={150} onChange={(e) => setForm({...form, nombre: e.target.value})} className="input-field" required />
           </div>
           <div>
             <label className="text-sm font-medium text-slate-700 mb-1 block">Email *</label>
-            <input type="email" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} className="input-field" required />
+            <input type="email" value={form.email} maxLength={150} onChange={(e) => setForm({...form, email: e.target.value})} className="input-field" required />
           </div>
         </div>
         <div>
           <label className="text-sm font-medium text-slate-700 mb-1 block">Teléfono / WhatsApp</label>
-          <input type="tel" value={form.telefono} onChange={(e) => setForm({...form, telefono: e.target.value})} className="input-field" />
+          <input type="tel" value={form.telefono} maxLength={30} onChange={(e) => setForm({...form, telefono: e.target.value})} className="input-field" />
         </div>
         <div>
           <label className="text-sm font-medium text-slate-700 mb-1 block">Lista de materiales *</label>
-          <textarea value={form.materiales} onChange={(e) => setForm({...form, materiales: e.target.value})}
+          <textarea value={form.materiales} maxLength={4000} onChange={(e) => setForm({...form, materiales: e.target.value})}
                     className="input-field min-h-[150px]" required
                     placeholder="Ej: 100 metros cable 2.5mm, 50 cajas térmicas 2x20A, 20 llaves de luz..." />
         </div>
         <div>
           <label className="text-sm font-medium text-slate-700 mb-1 block">Mensaje adicional</label>
-          <textarea value={form.mensaje} onChange={(e) => setForm({...form, mensaje: e.target.value})}
+          <textarea value={form.mensaje} maxLength={2000} onChange={(e) => setForm({...form, mensaje: e.target.value})}
                     className="input-field min-h-[80px]" placeholder="Indicaciones especiales, fecha necesaria, etc." />
         </div>
         <button type="submit" disabled={loading} className="btn-primary w-full">

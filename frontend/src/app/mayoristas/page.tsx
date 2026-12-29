@@ -5,15 +5,14 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { FiUserPlus, FiLogIn, FiCheck } from 'react-icons/fi';
 import { useAuth } from '@/hooks/useAuth';
-import api from '@/lib/api';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 
 function MayoristasContent() {
-  const { isAuthenticated, user, login } = useAuth();
+  const { isAuthenticated, user, login, register } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [tab, setTab] = useState<'info' | 'login' | 'register'>('info');
+  const [tab, setTab] = useState<'login' | 'register'>('login');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -41,13 +40,22 @@ function MayoristasContent() {
     e.preventDefault();
     setLoading(true);
     try {
-      await api.post('/api/auth/register', regForm);
+      await register(regForm);
       toast.success('¡Registro exitoso! Tu cuenta será revisada por un administrador.');
-      setTab('login');
     } catch (err: any) {
       toast.error(err.message || 'Error al registrarse');
     } finally { setLoading(false); }
   };
+
+  if (isAuthenticated && user?.rol === 'MAYORISTA' && !user.aprobado) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-20 text-center animate-fade-in">
+        <h1 className="text-3xl font-extrabold text-navy-600">Tu cuenta está en revisión</h1>
+        <p className="text-slate-500 mt-4">Cuando un administrador la apruebe vas a ver los precios mayoristas.</p>
+        <Link href="/catalogo" className="btn-primary mt-8 inline-flex">Ver Catálogo</Link>
+      </div>
+    );
+  }
 
   if (isAuthenticated && user?.rol === 'MAYORISTA') {
     return (

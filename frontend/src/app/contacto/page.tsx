@@ -1,19 +1,8 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import { FiMapPin, FiPhone, FiClock, FiMail } from 'react-icons/fi';
 import { FaWhatsapp, FaInstagram, FaFacebookF } from 'react-icons/fa';
-import api from '@/lib/api';
-import type { Sucursal } from '@/types';
 import { CONTACT, SOCIAL, MAPS, getPhoneLink, getWhatsAppLink } from '@/lib/config';
 
 export default function ContactoPage() {
-  const [sucursales, setSucursales] = useState<Sucursal[]>([]);
-
-  useEffect(() => {
-    api.get<Sucursal[]>('/api/sucursales').then(setSucursales).catch(() => {});
-  }, []);
-
   return (
     <div className="animate-fade-in">
       <div className="gradient-hero py-16 text-center text-white">
@@ -26,42 +15,6 @@ export default function ContactoPage() {
           {/* Sucursales */}
           <div className="space-y-6">
             <h2 className="text-2xl font-extrabold text-navy-600">Nuestra Sucursal</h2>
-            {sucursales.length > 0 ? sucursales.map((suc) => (
-              <div key={suc.id} className="card p-6">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-lg font-bold text-navy-600">{suc.nombre}</h3>
-                  {suc.principal && <span className="badge bg-primary-100 text-primary-700">Principal</span>}
-                </div>
-                <ul className="mt-4 space-y-3">
-                  <li className="flex items-start gap-3 text-sm text-slate-600">
-                    <FiMapPin className="text-primary-500 shrink-0 mt-0.5" size={18} />
-                    {suc.direccion}
-                  </li>
-                  {suc.telefono && (
-                    <li><a href={`tel:${suc.telefono.replace(/\D/g, '')}`} className="flex items-center gap-3 text-sm text-slate-600 hover:text-primary-600 transition-colors">
-                      <FiPhone className="text-primary-500" size={16} />{suc.telefono}
-                    </a></li>
-                  )}
-                  {suc.whatsapp && (
-                    <li><a href={`https://wa.me/${suc.whatsapp}`} target="_blank" rel="noopener noreferrer"
-                           className="flex items-center gap-3 text-sm text-slate-600 hover:text-green-600 transition-colors">
-                      <FaWhatsapp className="text-whatsapp" size={16} />WhatsApp
-                    </a></li>
-                  )}
-                  {suc.horarios && (
-                    <li className="flex items-start gap-3 text-sm text-slate-600">
-                      <FiClock className="text-primary-500 shrink-0 mt-0.5" size={16} />{suc.horarios}
-                    </li>
-                  )}
-                </ul>
-                {suc.googleMapsUrl && (
-                  <a href={suc.googleMapsUrl} target="_blank" rel="noopener noreferrer"
-                     className="btn-outline text-sm py-2 mt-4 inline-flex">
-                    <FiMapPin className="mr-2" /> Ver en Google Maps
-                  </a>
-                )}
-              </div>
-            )) : (
               <div className="card p-6">
                 <h3 className="text-lg font-bold text-navy-600">Nano&apos;s Ferretería</h3>
                 <ul className="mt-4 space-y-3">
@@ -79,7 +32,6 @@ export default function ContactoPage() {
                   </li>
                 </ul>
               </div>
-            )}
           </div>
 
           {/* Contact Info + Social */}

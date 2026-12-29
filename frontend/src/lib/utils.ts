@@ -46,11 +46,20 @@ export function truncate(text: string, maxLength: number): string {
   return text.substring(0, maxLength) + '...';
 }
 
-export function getImageUrl(url: string): string {
-  if (!url) return 'https://placehold.co/600x600/1E3A5F/F97316?text=Sin+Imagen';
-  if (url.startsWith('http')) return url;
-  const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
-  return `${base}${url}`;
+const SIN_IMAGEN =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='600' height='600' fill='%23f1f5f9'/%3E%3Ctext x='300' y='310' font-family='sans-serif' font-size='28' text-anchor='middle' fill='%2394a3b8'%3ESin imagen%3C/text%3E%3C/svg%3E";
+
+export function getImageUrl(url?: string): string {
+  return url || SIN_IMAGEN;
+}
+
+export function slugify(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 export function cn(...classes: (string | boolean | undefined | null)[]): string {

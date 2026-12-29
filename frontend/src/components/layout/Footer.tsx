@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaWhatsapp, FaInstagram, FaFacebookF } from 'react-icons/fa';
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
+import { slugify } from '@/lib/utils';
 import { CONTACT, SOCIAL, SITE, getPhoneLink, getWhatsAppLink } from '@/lib/config';
 
 export default function Footer() {
@@ -63,11 +64,11 @@ export default function Footer() {
             <h4 className="text-lg font-bold mb-4">Categorías</h4>
             <ul className="space-y-2">
               {[
-                'Herramientas Manuales', 'Herramientas Eléctricas', 'Sanitarios',
-                'Electricidad', 'Pinturas', 'Jardín y Piscina', 'Herrajes',
+                'Herramientas Eléctricas', 'Herramientas Manuales', 'Pinturas y Adhesivos',
+                'Automotor', 'Gas y Calefacción', 'Jardín', 'Seguridad y Soldadura', 'Construcción',
               ].map((cat) => (
                 <li key={cat}>
-                  <Link href={`/catalogo?categoria=${cat.toLowerCase().replace(/ /g, '-').replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i')}`}
+                  <Link href={`/catalogo?categoria=${slugify(cat)}`}
                         className="text-slate-300 hover:text-primary-400 transition-colors text-sm">
                     {cat}
                   </Link>

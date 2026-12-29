@@ -1,78 +1,67 @@
 'use client';
 
-import { Suspense, useEffect, useState, useCallback } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { FiShoppingCart, FiFilter, FiX, FiGrid, FiList } from 'react-icons/fi';
-import api from '@/lib/api';
-import type { Producto, Categoria, PageResponse } from '@/types';
+import { FiFilter, FiX, FiGrid, FiList } from 'react-icons/fi';
+import { getCategorias, getProductos } from '@/lib/datos';
+import BotonAgregar from '@/components/BotonAgregar';
+import type { Producto, Categoria } from '@/types';
 import { formatCurrency, getImageUrl } from '@/lib/utils';
-import { useCart } from '@/hooks/useCart';
-import toast from 'react-hot-toast';
 
 function CatalogoContent() {
   const searchParams = useSearchParams();
-  const [productos, setProductos] = useState<Producto[]>([]);
+  const [todos, setTodos] = useState<Producto[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
-  const [marcas, setMarcas] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [totalPages, setTotalPages] = useState(0);
-  const [totalElements, setTotalElements] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const addItem = useCart((s) => s.addItem);
 
   const [filters, setFilters] = useState({
-    categoriaId: searchParams.get('categoriaId') || '',
-    marca: searchParams.get('marca') || '',
-    precioMin: '',
-    precioMax: '',
-    disponible: '',
-    q: searchParams.get('q') || '',
-    page: 0,
-    sort: 'recientes',
+    categoriaId: '', marca: '', precioMin: '', precioMax: '', disponible: '', q: '', page: 0, sort: 'recientes',
   });
 
-  const fetchProductos = useCallback(async () => {
-    setLoading(true);
-    try {
-      let endpoint = '/api/productos';
-      const params = new URLSearchParams();
-
-      if (filters.q) {
-        endpoint = '/api/productos/buscar';
-        params.set('q', filters.q);
-      } else {
-        if (filters.categoriaId) params.set('categoriaId', filters.categoriaId);
-        if (filters.marca) params.set('marca', filters.marca);
-        if (filters.precioMin) params.set('precioMin', filters.precioMin);
-        if (filters.precioMax) params.set('precioMax', filters.precioMax);
-        if (filters.disponible) params.set('disponible', filters.disponible);
-        if (filters.sort) params.set('sort', filters.sort);
-      }
-
-      params.set('page', String(filters.page));
-      params.set('size', '12');
-
-      const data = await api.get<PageResponse<Producto>>(`${endpoint}?${params}`);
-      setProductos(data.content);
-      setTotalPages(data.totalPages);
-      setTotalElements(data.totalElements);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  }, [filters]);
+  // La búsqueda del encabezado y los links de categoría llegan por la URL.
+  useEffect(() => {
+    setFilters((f) => ({
+      ...f,
+      categoriaId: searchParams.get('categoria') || '',
+      marca: searchParams.get('marca') || '',
+      q: searchParams.get('q') || '',
+      page: 0,
+    }));
+  }, [searchParams]);
 
   useEffect(() => {
-    fetchProductos();
-  }, [fetchProductos]);
-
-  useEffect(() => {
-    api.get<Categoria[]>('/api/categorias?tree=true').then(setCategorias).catch(() => {});
-    api.get<string[]>('/api/productos/marcas').then(setMarcas).catch(() => {});
+    getProductos().then(setTodos).catch(() => {}).finally(() => setLoading(false));
+    getCategorias().then(setCategorias).catch(() => {});
   }, []);
+
+  const marcas = useMemo(() => Array.from(new Set(todos.map((p) => p.marca).filter(Boolean))).sort(), [todos]);
+  const nombreCategoria = (id: string) => categorias.find((c) => c.id === id)?.nombre;
+
+  const filtrados = useMemo(() => {
+    const limpiar = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const palabras = limpiar(filters.q).split(/\s+/).filter(Boolean);
+    const lista = todos.filter((p) => {
+      const texto = limpiar(`${p.nombre} ${p.marca} ${p.sku} ${p.descripcion}`);
+      return palabras.every((w) => texto.includes(w))
+        && (!filters.categoriaId || p.categoriaId === filters.categoriaId)
+        && (!filters.marca || p.marca === filters.marca)
+        && (!filters.precioMin || p.precioMinorista >= Number(filters.precioMin))
+        && (!filters.precioMax || p.precioMinorista <= Number(filters.precioMax))
+        && (!filters.disponible || p.stock > 0);
+    });
+    return lista.sort((a, b) =>
+      filters.sort === 'precio_asc' ? a.precioMinorista - b.precioMinorista
+      : filters.sort === 'precio_desc' ? b.precioMinorista - a.precioMinorista
+      : filters.sort === 'nombre_asc' ? a.nombre.localeCompare(b.nombre)
+      : Number(b.destacado) - Number(a.destacado));
+  }, [todos, filters]);
+
+  const totalElements = filtrados.length;
+  const totalPages = Math.ceil(totalElements / 12);
+  const productos = filtrados.slice(filters.page * 12, filters.page * 12 + 12);
 
   const updateFilter = (key: string, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value, page: 0 }));
@@ -155,9 +144,9 @@ function CatalogoContent() {
         </aside>
 
         {/* Product Grid */}
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           {/* Toolbar */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <p className="text-sm text-slate-500">{totalElements} productos encontrados</p>
             <div className="flex items-center gap-3">
               <button onClick={() => setFiltersOpen(true)} className="lg:hidden btn-outline text-sm py-2 px-3">
@@ -165,7 +154,7 @@ function CatalogoContent() {
               </button>
               <select value={filters.sort} onChange={(e) => updateFilter('sort', e.target.value)}
                       className="input-field text-sm py-2 w-auto">
-                <option value="recientes">Más recientes</option>
+                <option value="recientes">Destacados primero</option>
                 <option value="precio_asc">Precio: menor a mayor</option>
                 <option value="precio_desc">Precio: mayor a menor</option>
                 <option value="nombre_asc">Nombre: A-Z</option>
@@ -203,8 +192,8 @@ function CatalogoContent() {
                 <div key={prod.id} className={`card-hover group overflow-hidden ${viewMode === 'list' ? 'flex' : ''}`}>
                   <Link href={`/producto/${prod.slug}`} className={viewMode === 'list' ? 'w-40 shrink-0' : ''}>
                     <div className={`bg-slate-50 relative overflow-hidden ${viewMode === 'list' ? 'h-full' : 'aspect-square'}`}>
-                      <img src={getImageUrl(prod.imagenes?.[0]?.url)} alt={prod.nombre}
-                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                      <img src={getImageUrl(prod.imagenes?.[0])} alt={prod.nombre}
+                           className="w-full h-full object-contain bg-white group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                       {prod.stock === 0 && (
                         <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                           <span className="badge-danger">Sin Stock</span>
@@ -213,7 +202,7 @@ function CatalogoContent() {
                     </div>
                   </Link>
                   <div className="p-4 flex-1">
-                    <p className="text-xs text-primary-600 font-medium">{prod.categoriaNombre}</p>
+                    <p className="text-xs text-primary-600 font-medium">{nombreCategoria(prod.categoriaId)}</p>
                     <Link href={`/producto/${prod.slug}`}>
                       <h3 className="font-bold text-navy-600 mt-1 text-sm leading-tight line-clamp-2 group-hover:text-primary-600 transition-colors">
                         {prod.nombre}
@@ -221,11 +210,7 @@ function CatalogoContent() {
                     </Link>
                     {prod.marca && <p className="text-xs text-slate-500 mt-1">{prod.marca}</p>}
                     <p className="text-lg font-extrabold text-navy-600 mt-2">{formatCurrency(prod.precioMinorista)}</p>
-                    <button onClick={() => { addItem(prod); toast.success('Agregado'); }}
-                            disabled={prod.stock === 0}
-                            className="btn-primary w-full mt-3 text-sm py-2 disabled:opacity-40">
-                      <FiShoppingCart size={14} className="mr-1" /> Agregar
-                    </button>
+                    <BotonAgregar producto={prod} />
                   </div>
                 </div>
               ))}

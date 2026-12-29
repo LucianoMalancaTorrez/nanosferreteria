@@ -1,42 +1,12 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import catalogo from '@/data/catalogo.json';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+export const dynamic = 'force-static';
 
-async function fetchSlugs(): Promise<{ productos: string[]; categorias: string[]; blog: string[] }> {
-  try {
-    const res = await fetch(`${API_URL}/api/seo/urls`, { next: { revalidate: 3600 } });
-    if (!res.ok) return { productos: [], categorias: [], blog: [] };
-    return res.json();
-  } catch {
-    return { productos: [], categorias: [], blog: [] };
-  }
-}
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await fetchSlugs();
-
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, changeFrequency: 'daily', priority: 1 },
-    { url: `${SITE_URL}/catalogo`, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/mayoristas`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE_URL}/cotizador`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE_URL}/blog`, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${SITE_URL}/contacto`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/carrito`, changeFrequency: 'monthly', priority: 0.3 },
-  ];
-
-  const productPages = slugs.productos.map((slug) => ({
-    url: `${SITE_URL}/producto/${slug}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }));
-
-  const blogPages = slugs.blog.map((slug) => ({
-    url: `${SITE_URL}/blog/${slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.5,
-  }));
-
-  return [...staticPages, ...productPages, ...blogPages];
+export default function sitemap(): MetadataRoute.Sitemap {
+  const rutas = ['', '/catalogo', '/mayoristas', '/cotizador', '/blog', '/contacto',
+    ...catalogo.productos.map((p) => `/producto/${p.slug}`)];
+  return rutas.map((r) => ({ url: `${SITE_URL}${r}/` }));
 }

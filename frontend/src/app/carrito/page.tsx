@@ -6,15 +6,20 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { useCart } from '@/hooks/useCart';
 import { formatCurrency, getImageUrl, getWhatsAppUrl, getCartWhatsAppMessage } from '@/lib/utils';
 import { CONTACT } from '@/lib/config';
+import { useMayorista } from '@/hooks/useMayorista';
+import { precioUnitario } from '@/lib/precios';
 
 export default function CarritoPage() {
-  const { items, updateQuantity, removeItem, clearCart, getTotal } = useCart();
+  const { items, updateQuantity, removeItem, clearCart } = useCart();
+  const { precios } = useMayorista();
+  const precioDe = (item: (typeof items)[number]) => precioUnitario(item, precios);
+  const total = items.reduce((t, i) => t + precioDe(i) * i.cantidad, 0);
 
   const whatsappMsg = getCartWhatsAppMessage(
     items.map((item) => ({
       nombre: item.producto.nombre,
       cantidad: item.cantidad,
-      precio: item.precioEfectivo,
+      precio: precioDe(item),
       variacionNombre: item.variacion?.nombre ?? null,
     }))
   );
@@ -41,8 +46,8 @@ export default function CarritoPage() {
           {items.map((item) => (
             <div key={`${item.producto.id}-${item.variacion?.id ?? 'base'}`} className="card p-4 flex gap-4">
               <Link href={`/producto/${item.producto.slug}`} className="w-24 h-24 rounded-xl overflow-hidden shrink-0">
-                <img src={getImageUrl(item.producto.imagenes?.[0]?.url)} alt={item.producto.nombre}
-                     className="w-full h-full object-cover" />
+                <img src={getImageUrl(item.producto.imagenes?.[0])} alt={item.producto.nombre}
+                     className="w-full h-full object-contain" />
               </Link>
               <div className="flex-1 min-w-0">
                 <Link href={`/producto/${item.producto.slug}`}>
@@ -53,22 +58,22 @@ export default function CarritoPage() {
                     {item.variacion.nombre}
                   </span>
                 )}
-                <p className="text-xs text-slate-500 mt-0.5">{item.producto.categoriaNombre} • {item.producto.marca}</p>
-                <p className="text-lg font-extrabold text-navy-600 mt-2">{formatCurrency(item.precioEfectivo)}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{item.producto.marca}</p>
+                <p className="text-lg font-extrabold text-navy-600 mt-2">{formatCurrency(precioDe(item))}</p>
               </div>
               <div className="flex flex-col items-end justify-between">
-                <button onClick={() => removeItem(item.producto.id, item.variacion?.id ?? null)}
+                <button onClick={() => removeItem(item.producto.id, item.variacion?.id)}
                         className="p-2 text-slate-400 hover:text-red-500 transition-colors">
                   <FiTrash2 size={18} />
                 </button>
                 <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden">
-                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad - 1, item.variacion?.id ?? null)}
+                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad - 1, item.variacion?.id)}
                           className="p-1.5 hover:bg-slate-50"><FiMinus size={14} /></button>
                   <span className="px-3 text-sm font-bold">{item.cantidad}</span>
-                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad + 1, item.variacion?.id ?? null)}
+                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad + 1, item.variacion?.id)}
                           className="p-1.5 hover:bg-slate-50"><FiPlus size={14} /></button>
                 </div>
-                <p className="text-sm font-bold text-primary-600">{formatCurrency(item.precioEfectivo * item.cantidad)}</p>
+                <p className="text-sm font-bold text-primary-600">{formatCurrency(precioDe(item) * item.cantidad)}</p>
               </div>
             </div>
           ))}
@@ -86,13 +91,13 @@ export default function CarritoPage() {
                     {item.variacion && <span className="text-primary-600"> — {item.variacion.nombre}</span>}
                     {' '}x{item.cantidad}
                   </span>
-                  <span className="font-medium shrink-0">{formatCurrency(item.precioEfectivo * item.cantidad)}</span>
+                  <span className="font-medium shrink-0">{formatCurrency(precioDe(item) * item.cantidad)}</span>
                 </div>
               ))}
             </div>
             <div className="border-t border-slate-200 mt-4 pt-4 flex justify-between items-center">
               <span className="font-bold text-navy-600 text-lg">Total</span>
-              <span className="text-2xl font-extrabold text-navy-600">{formatCurrency(getTotal())}</span>
+              <span className="text-2xl font-extrabold text-navy-600">{formatCurrency(total)}</span>
             </div>
 
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full mt-6">

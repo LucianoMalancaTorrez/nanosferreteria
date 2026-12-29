@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function perfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function tienePerfil() {
+      return request.auth != null && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+    function esAdmin() { return tienePerfil() && perfil().rol == 'ADMIN'; }
+    function esMayorista() { return tienePerfil() && perfil().rol == 'MAYORISTA' && perfil().aprobado == true; }
+
+    match /productos/{id} {
+      allow read: if resource.data.activo == true || esAdmin();
+      allow write: if esAdmin();
+    }
+    // Precios mayoristas aparte: un visitante nunca los recibe.
+    match /mayorista/{id} {
+      allow read: if esMayorista() || esAdmin();
+      allow write: if esAdmin();
+    }
+    match /categorias/{id} { allow read: if true; allow write: if esAdmin(); }
+    match /banners/{id} { allow read: if true; allow write: if esAdmin(); }
+    match /blog/{id} {
+      allow read: if resource.data.publicado == true || esAdmin();
+      allow write: if esAdmin();
+    }
+    match /usuarios/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || esAdmin());
+      allow list: if esAdmin();
+      // Nadie puede darse de alta como admin ni aprobarse solo.
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nombre','apellido','email','telefono','empresa','cuit','rol','aprobado','creado'])
+        && request.resource.data.rol == 'MAYORISTA'
+        && request.resource.data.aprobado == false
+        && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if esAdmin();
+    }
+    match /cotizaciones/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nombre','email','telefono','materiales','mensaje','leida','creado'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 150
+        && request.resource.data.email is string && request.resource.data.email.size() <= 150
+        && request.resource.data.telefono is string && request.resource.data.telefono.size() <= 30
+        && request.resource.data.materiales is string && request.resource.data.materiales.size() > 0 && request.resource.data.materiales.size() <= 4000
+        && request.resource.data.mensaje is string && request.resource.data.mensaje.size() <= 2000
+        && request.resource.data.leida == false
+        && request.resource.data.creado == request.time;
+      allow read, update, delete: if esAdmin();
+    }
+  }
+}

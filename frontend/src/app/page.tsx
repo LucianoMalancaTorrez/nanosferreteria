@@ -2,27 +2,25 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { FiArrowRight, FiTruck, FiShield, FiClock, FiStar, FiShoppingCart } from 'react-icons/fi';
+import { FiArrowRight, FiTruck, FiShield, FiClock, FiStar } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import CategoryIcon from '@/components/CategoryIcon';
-import api from '@/lib/api';
+import { getBanners, getCategorias, getProductos } from '@/lib/datos';
 import type { Banner, Producto, Categoria } from '@/types';
 import { formatCurrency, getImageUrl } from '@/lib/utils';
 import { getWhatsAppLink } from '@/lib/config';
-import { useCart } from '@/hooks/useCart';
-import toast from 'react-hot-toast';
+import BotonAgregar from '@/components/BotonAgregar';
 
 export default function HomePage() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [productos, setProductos] = useState<Producto[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [currentBanner, setCurrentBanner] = useState(0);
-  const addItem = useCart((s) => s.addItem);
 
   useEffect(() => {
-    api.get<Banner[]>('/api/banners').then(setBanners).catch(() => {});
-    api.get<Producto[]>('/api/productos/destacados').then(setProductos).catch(() => {});
-    api.get<Categoria[]>('/api/categorias?tree=true').then(setCategorias).catch(() => {});
+    getBanners().then(setBanners).catch(() => {});
+    getProductos().then((l) => setProductos(l.filter((p) => p.destacado))).catch(() => {});
+    getCategorias().then(setCategorias).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -116,13 +114,13 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {categorias.map((cat) => (
-              <Link key={cat.id} href={`/catalogo?categoriaId=${cat.id}`}
+              <Link key={cat.id} href={`/catalogo?categoria=${cat.id}`}
                     className="card-hover group p-6 text-center">
                 <div className="w-16 h-16 mx-auto rounded-2xl gradient-primary flex items-center justify-center text-white text-2xl font-bold mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md shadow-primary-500/20">
-                  <CategoryIcon nombre={cat.nombre} slug={cat.slug} imagenUrl={cat.imagenUrl} size={30} />
+                  <CategoryIcon nombre={cat.nombre} slug={cat.id} size={30} />
                 </div>
                 <h3 className="font-bold text-navy-600 group-hover:text-primary-600 transition-colors">{cat.nombre}</h3>
-                <p className="text-xs text-slate-500 mt-1">{cat.subcategorias?.length || 0} subcategorías</p>
+                <p className="text-xs text-slate-500 mt-1">{cat.descripcion}</p>
               </Link>
             ))}
           </div>
@@ -147,9 +145,9 @@ export default function HomePage() {
                 <Link href={`/producto/${prod.slug}`}>
                   <div className="aspect-square bg-slate-50 relative overflow-hidden">
                     <img
-                      src={getImageUrl(prod.imagenes?.[0]?.url)}
+                      src={getImageUrl(prod.imagenes?.[0])}
                       alt={prod.nombre}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain bg-white group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                     {prod.stock === 0 && (
@@ -163,7 +161,7 @@ export default function HomePage() {
                   </div>
                 </Link>
                 <div className="p-4">
-                  <p className="text-xs text-primary-600 font-medium">{prod.categoriaNombre}</p>
+                  <p className="text-xs text-primary-600 font-medium">{categorias.find((c) => c.id === prod.categoriaId)?.nombre}</p>
                   <Link href={`/producto/${prod.slug}`}>
                     <h3 className="font-bold text-navy-600 mt-1 text-sm leading-tight line-clamp-2 group-hover:text-primary-600 transition-colors">
                       {prod.nombre}
@@ -173,13 +171,7 @@ export default function HomePage() {
                     <p className="text-xl font-extrabold text-navy-600">{formatCurrency(prod.precioMinorista)}</p>
                     {prod.marca && <p className="text-xs text-slate-500 mt-0.5">{prod.marca}</p>}
                   </div>
-                  <button
-                    onClick={() => { addItem(prod); toast.success('Agregado al pedido'); }}
-                    disabled={prod.stock === 0}
-                    className="btn-primary w-full mt-3 text-sm py-2.5 disabled:opacity-40">
-                    <FiShoppingCart size={16} className="mr-2" />
-                    Agregar
-                  </button>
+                  <BotonAgregar producto={prod} />
                 </div>
               </div>
             ))}
