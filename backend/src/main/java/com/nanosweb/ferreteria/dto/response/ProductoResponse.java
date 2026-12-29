@@ -28,6 +28,7 @@ public class ProductoResponse {
     private Boolean activo;
     private Boolean destacado;
     private List<ImagenResponse> imagenes;
+    private List<VariacionResponse> variaciones;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -41,4 +42,19 @@ public class ProductoResponse {
         private Integer orden;
         private Boolean principal;
     }
+
+    @Data
+    @Builder
+    @AllArgsConstructor
+    public static class VariacionResponse {
+        private Long id;
+        private String nombre;
+        private BigDecimal precioMinorista;
+        private BigDecimal precioMayorista;
+        private Integer stock;
+        private String sku;
+        private Boolean activo;
+        private Integer orden;
+    }
 }
+

@@ -63,6 +63,10 @@ public class Producto {
     @Builder.Default
     private List<ImagenProducto> imagenes = new ArrayList<>();
 
+    @OneToMany(mappedBy = "producto", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @Builder.Default
+    private List<VariacionProducto> variaciones = new ArrayList<>();
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -88,5 +92,15 @@ public class Producto {
     public void removeImagen(ImagenProducto imagen) {
         imagenes.remove(imagen);
         imagen.setProducto(null);
+    }
+
+    public void addVariacion(VariacionProducto variacion) {
+        variaciones.add(variacion);
+        variacion.setProducto(this);
+    }
+
+    public void removeVariacion(VariacionProducto variacion) {
+        variaciones.remove(variacion);
+        variacion.setProducto(null);
     }
 }

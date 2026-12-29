@@ -15,6 +15,7 @@ export interface Producto {
   activo: boolean;
   destacado: boolean;
   imagenes: ImagenProducto[];
+  variaciones: VariacionProducto[];
   createdAt: string;
   updatedAt: string;
 }
@@ -25,6 +26,17 @@ export interface ImagenProducto {
   altText: string;
   orden: number;
   principal: boolean;
+}
+
+export interface VariacionProducto {
+  id: number;
+  nombre: string;
+  precioMinorista: number;
+  precioMayorista: number | null;
+  stock: number;
+  sku: string | null;
+  activo: boolean;
+  orden: number;
 }
 
 export interface Categoria {
@@ -115,6 +127,10 @@ export interface AuthResponse {
 export interface CartItem {
   producto: Producto;
   cantidad: number;
+  /** Variación seleccionada (null = producto sin variación o precio base) */
+  variacion?: VariacionProducto | null;
+  /** Precio efectivo al momento de agregar al carrito */
+  precioEfectivo: number;
 }
 
 export interface DashboardStats {

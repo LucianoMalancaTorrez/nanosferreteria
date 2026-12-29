@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -29,6 +30,7 @@ public class DataSeeder implements CommandLineRunner {
     private final BlogPostRepository blogPostRepository;
     private final SucursalRepository sucursalRepository;
     private final ImagenProductoRepository imagenProductoRepository;
+    private final VariacionProductoRepository variacionProductoRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -42,7 +44,8 @@ public class DataSeeder implements CommandLineRunner {
         log.info("=== Cargando datos de prueba ===");
         seedUsuarios();
         List<Categoria> categorias = seedCategorias();
-        seedProductos(categorias);
+        List<Producto> productos = seedProductos(categorias);
+        seedVariaciones(productos);
         seedBanners();
         seedBlogPosts();
         seedSucursales();
@@ -130,7 +133,7 @@ public class DataSeeder implements CommandLineRunner {
         return List.of(herramientasManuales, herramientasElectricas, sanitarios, electricidad, pinturas, jardinPiscina, herrajes);
     }
 
-    private void seedProductos(List<Categoria> cats) {
+    private List<Producto> seedProductos(List<Categoria> cats) {
         Categoria hm = cats.get(0), he = cats.get(1), san = cats.get(2),
                   elec = cats.get(3), pin = cats.get(4), jar = cats.get(5), herr = cats.get(6);
 
@@ -140,7 +143,7 @@ public class DataSeeder implements CommandLineRunner {
             buildProducto("Martillo Carpintero 450g Mango Fibra", hm, "18500.00", "14800.00", 30, "HM-002", "Tramontina", true),
             buildProducto("Llave Ajustable Cromada 250mm", hm, "15990.00", "12790.00", 50, "HM-003", "Bahco", false),
             buildProducto("Pinza Pico de Loro 250mm", hm, "12990.00", "10390.00", 35, "HM-004", "Knipex", false),
-            buildProducto("Cinta Métrica 5m x 25mm Doble Freno", hm, "8990.00", "7190.00", 80, "HM-005", "Stanley", false),
+            buildProducto("Cinta Métrica x 25mm Doble Freno", hm, "8990.00", "7190.00", 80, "HM-005", "Stanley", false),
 
             // Herramientas Eléctricas
             buildProducto("Taladro Percutor 13mm 750W", he, "89990.00", "71990.00", 15, "HE-001", "Bosch", true),
@@ -180,6 +183,7 @@ public class DataSeeder implements CommandLineRunner {
             buildProducto("Pasador Tipo Mariposa 150mm Zincado", herr, "3990.00", "3190.00", 0, "HR-004", "Lioi", false)
         );
 
+        List<Producto> savedProductos = new ArrayList<>();
         for (Producto p : productos) {
             Producto saved = productoRepository.save(p);
             // Add a placeholder image per product
@@ -188,8 +192,45 @@ public class DataSeeder implements CommandLineRunner {
                 .url("https://placehold.co/600x600/1E3A5F/F97316?text=" + saved.getSku())
                 .altText(saved.getNombre())
                 .orden(0).principal(true).build());
+            savedProductos.add(saved);
         }
         log.info("{} productos creados con imágenes placeholder", productos.size());
+        return savedProductos;
+    }
+
+    private void seedVariaciones(List<Producto> productos) {
+        // Productos con variaciones de ejemplo:
+        // Índice 18 = Látex Interior Mate Blanco 20L → variaciones por capacidad
+        // Índice 22 = Cinta Métrica 5m x 25mm → variaciones por longitud
+        if (productos.size() < 23) return;
+
+        Producto latexBlanco = productos.get(18);
+        variacionProductoRepository.saveAll(List.of(
+            VariacionProducto.builder().producto(latexBlanco).nombre("1 Litro")
+                .precioMinorista(new BigDecimal("7990.00")).precioMayorista(new BigDecimal("6390.00"))
+                .stock(80).sku("PI-001-1L").activo(true).orden(0).build(),
+            VariacionProducto.builder().producto(latexBlanco).nombre("4 Litros")
+                .precioMinorista(new BigDecimal("24990.00")).precioMayorista(new BigDecimal("19990.00"))
+                .stock(50).sku("PI-001-4L").activo(true).orden(1).build(),
+            VariacionProducto.builder().producto(latexBlanco).nombre("20 Litros")
+                .precioMinorista(new BigDecimal("59990.00")).precioMayorista(new BigDecimal("47990.00"))
+                .stock(30).sku("PI-001-20L").activo(true).orden(2).build()
+        ));
+
+        Producto cintaMetrica = productos.get(4); // HM-005 Cinta Métrica
+        variacionProductoRepository.saveAll(List.of(
+            VariacionProducto.builder().producto(cintaMetrica).nombre("3 Metros")
+                .precioMinorista(new BigDecimal("6990.00")).precioMayorista(new BigDecimal("5590.00"))
+                .stock(60).sku("HM-005-3M").activo(true).orden(0).build(),
+            VariacionProducto.builder().producto(cintaMetrica).nombre("5 Metros")
+                .precioMinorista(new BigDecimal("8990.00")).precioMayorista(new BigDecimal("7190.00"))
+                .stock(80).sku("HM-005-5M").activo(true).orden(1).build(),
+            VariacionProducto.builder().producto(cintaMetrica).nombre("8 Metros")
+                .precioMinorista(new BigDecimal("12990.00")).precioMayorista(new BigDecimal("10390.00"))
+                .stock(40).sku("HM-005-8M").activo(true).orden(2).build()
+        ));
+
+        log.info("Variaciones de prueba creadas para Látex Blanco y Cinta Métrica");
     }
 
     private Producto buildProducto(String nombre, Categoria cat, String precioMin, String precioMay,

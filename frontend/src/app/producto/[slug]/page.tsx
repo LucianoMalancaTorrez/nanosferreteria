@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { FiShoppingCart, FiMinus, FiPlus, FiPackage, FiCheck } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import api from '@/lib/api';
-import type { Producto } from '@/types';
+import type { Producto, VariacionProducto } from '@/types';
 import { formatCurrency, getImageUrl, getWhatsAppUrl, getProductWhatsAppMessage } from '@/lib/utils';
 import { CONTACT } from '@/lib/config';
 import { useCart } from '@/hooks/useCart';
@@ -20,6 +20,8 @@ export default function ProductoPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [cantidad, setCantidad] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [selectedVariacion, setSelectedVariacion] = useState<VariacionProducto | null>(null);
+
   const addItem = useCart((s) => s.addItem);
   const { isAuthenticated, user } = useAuth();
   const isMayorista = isAuthenticated && (user?.rol === 'MAYORISTA' || user?.rol === 'ADMIN');
@@ -28,7 +30,12 @@ export default function ProductoPage() {
     if (!slug) return;
     setLoading(true);
     api.get<Producto>(`/api/productos/${slug}`)
-      .then((data) => { setProducto(data); setSelectedImage(0); })
+      .then((data) => {
+        setProducto(data);
+        setSelectedImage(0);
+        // Si tiene variaciones, no preseleccionar ninguna (opcional)
+        setSelectedVariacion(null);
+      })
       .catch(() => {})
       .finally(() => setLoading(false));
 
@@ -56,8 +63,39 @@ export default function ProductoPage() {
     );
   }
 
-  const whatsappMsg = getProductWhatsAppMessage(producto.nombre, cantidad, producto.precioMinorista);
+  const tieneVariaciones = producto.variaciones && producto.variaciones.length > 0;
+
+  // Precio efectivo: de la variación seleccionada o del producto base
+  const precioEfectivoMinorista = selectedVariacion
+    ? selectedVariacion.precioMinorista
+    : producto.precioMinorista;
+
+  const precioEfectivoMayorista = selectedVariacion
+    ? selectedVariacion.precioMayorista
+    : producto.precioMayorista;
+
+  // Stock efectivo
+  const stockEfectivo = selectedVariacion ? selectedVariacion.stock : producto.stock;
+
+  const whatsappMsg = getProductWhatsAppMessage(
+    producto.nombre,
+    cantidad,
+    precioEfectivoMinorista,
+    selectedVariacion?.nombre ?? null
+  );
   const whatsappUrl = getWhatsAppUrl(CONTACT.whatsapp, whatsappMsg);
+
+  const handleAgregarAlCarrito = () => {
+    if (tieneVariaciones && !selectedVariacion) {
+      toast.error('Seleccioná una variación antes de agregar al pedido');
+      return;
+    }
+    addItem(producto, cantidad, selectedVariacion);
+    const msg = selectedVariacion
+      ? `${producto.nombre} — ${selectedVariacion.nombre} agregado al pedido`
+      : 'Agregado al pedido';
+    toast.success(msg);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
@@ -100,24 +138,55 @@ export default function ProductoPage() {
               <p className="text-sm text-primary-600 font-medium">{producto.categoriaNombre}</p>
               <h1 className="text-2xl md:text-3xl font-extrabold text-navy-600 mt-1">{producto.nombre}</h1>
             </div>
-            {producto.sku && <span className="badge-info">SKU: {producto.sku}</span>}
+            {producto.sku && !selectedVariacion && <span className="badge-info">SKU: {producto.sku}</span>}
+            {selectedVariacion?.sku && <span className="badge-info">SKU: {selectedVariacion.sku}</span>}
           </div>
 
           {producto.marca && <p className="text-slate-500 mt-2">Marca: <span className="font-semibold">{producto.marca}</span></p>}
 
+          {/* Variaciones */}
+          {tieneVariaciones && (
+            <div className="mt-6">
+              <p className="text-sm font-semibold text-slate-700 mb-3">
+                Seleccioná una variación: <span className="text-red-500">*</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {producto.variaciones.map((v) => (
+                  <button
+                    key={v.id}
+                    onClick={() => setSelectedVariacion(v.id === selectedVariacion?.id ? null : v)}
+                    className={`px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-all duration-200 ${
+                      selectedVariacion?.id === v.id
+                        ? 'border-primary-500 bg-primary-50 text-primary-700 shadow-md scale-105'
+                        : 'border-slate-200 text-slate-600 hover:border-primary-300 hover:bg-primary-50'
+                    } ${v.stock === 0 ? 'opacity-40 cursor-not-allowed' : ''}`}
+                    disabled={v.stock === 0}
+                    title={v.stock === 0 ? 'Sin stock' : `${formatCurrency(v.precioMinorista)} — Stock: ${v.stock}`}
+                  >
+                    {v.nombre}
+                    {v.stock === 0 && <span className="ml-1 text-xs text-red-400">(Sin stock)</span>}
+                  </button>
+                ))}
+              </div>
+              {!selectedVariacion && (
+                <p className="text-xs text-slate-400 mt-2">Seleccioná una variación para ver su precio y stock exacto</p>
+              )}
+            </div>
+          )}
+
           {/* Price */}
           <div className="mt-6 p-5 bg-slate-50 rounded-2xl">
             <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-extrabold text-navy-600">{formatCurrency(producto.precioMinorista)}</span>
+              <span className="text-3xl font-extrabold text-navy-600">{formatCurrency(precioEfectivoMinorista)}</span>
               <span className="text-sm text-slate-500">precio minorista</span>
             </div>
-            {isMayorista && producto.precioMayorista ? (
+            {isMayorista && precioEfectivoMayorista ? (
               <div className="mt-3 p-3 bg-green-50 rounded-xl border border-green-200">
                 <p className="text-sm text-green-700 font-semibold">Precio mayorista:</p>
-                <span className="text-2xl font-extrabold text-green-700">{formatCurrency(producto.precioMayorista)}</span>
+                <span className="text-2xl font-extrabold text-green-700">{formatCurrency(precioEfectivoMayorista)}</span>
                 <p className="text-xs text-green-600 mt-1">A partir de {producto.cantidadMinimaMayorista} unidades</p>
               </div>
-            ) : producto.precioMayorista && !isMayorista ? (
+            ) : precioEfectivoMayorista && !isMayorista ? (
               <Link href="/mayoristas" className="mt-3 block p-3 bg-primary-50 rounded-xl border border-primary-200 text-sm text-primary-700 hover:bg-primary-100 transition-colors">
                 🔒 Iniciá sesión como mayorista para ver precios especiales
               </Link>
@@ -126,8 +195,8 @@ export default function ProductoPage() {
 
           {/* Stock */}
           <div className="mt-4 flex items-center gap-2">
-            {producto.stock > 0 ? (
-              <><FiCheck className="text-green-500" /><span className="text-sm text-green-600 font-medium">{producto.stock} unidades disponibles</span></>
+            {stockEfectivo > 0 ? (
+              <><FiCheck className="text-green-500" /><span className="text-sm text-green-600 font-medium">{stockEfectivo} unidades disponibles</span></>
             ) : (
               <><FiPackage className="text-red-500" /><span className="text-sm text-red-600 font-medium">Sin stock</span></>
             )}
@@ -147,9 +216,11 @@ export default function ProductoPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">
-              <button onClick={() => { addItem(producto, cantidad); toast.success('Agregado al pedido'); }}
-                      disabled={producto.stock === 0}
-                      className="btn-primary flex-1 disabled:opacity-40">
+              <button
+                onClick={handleAgregarAlCarrito}
+                disabled={stockEfectivo === 0}
+                className="btn-primary flex-1 disabled:opacity-40"
+              >
                 <FiShoppingCart size={18} className="mr-2" /> Agregar al Pedido
               </button>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp flex-1">
@@ -182,6 +253,9 @@ export default function ProductoPage() {
                 <div className="p-4">
                   <h3 className="font-bold text-navy-600 text-sm line-clamp-2 group-hover:text-primary-600 transition-colors">{prod.nombre}</h3>
                   <p className="text-lg font-extrabold text-navy-600 mt-2">{formatCurrency(prod.precioMinorista)}</p>
+                  {prod.variaciones && prod.variaciones.length > 0 && (
+                    <p className="text-xs text-primary-600 mt-1">{prod.variaciones.length} variaciones disponibles</p>
+                  )}
                 </div>
               </Link>
             ))}

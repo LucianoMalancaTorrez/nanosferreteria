@@ -4,6 +4,8 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 public class ProductoRequest {
@@ -38,4 +40,7 @@ public class ProductoRequest {
 
     private Boolean activo = true;
     private Boolean destacado = false;
+
+    /** Variaciones opcionales del producto (colores, tamaños, medidas, etc.) */
+    private List<VariacionRequest> variaciones = new ArrayList<>();
 }

@@ -12,18 +12,29 @@ export function getWhatsAppUrl(phone: string, message: string): string {
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
 
-export function getProductWhatsAppMessage(nombre: string, cantidad: number, precio: number): string {
-  return `¡Hola! Me interesa el siguiente producto:\n\n📦 *${nombre}*\n📊 Cantidad: ${cantidad}\n💰 Precio unitario: ${formatCurrency(precio)}\n💵 Total: ${formatCurrency(precio * cantidad)}\n\n¿Está disponible?`;
+export function getProductWhatsAppMessage(
+  nombre: string,
+  cantidad: number,
+  precio: number,
+  variacionNombre?: string | null
+): string {
+  const nombreCompleto = variacionNombre ? `${nombre} — ${variacionNombre}` : nombre;
+  return `¡Hola! Me interesa el siguiente producto:\n\n📦 *${nombreCompleto}*\n📊 Cantidad: ${cantidad}\n💰 Precio unitario: ${formatCurrency(precio)}\n💵 Total: ${formatCurrency(precio * cantidad)}\n\n¿Está disponible?`;
 }
 
-export function getCartWhatsAppMessage(items: Array<{ nombre: string; cantidad: number; precio: number }>): string {
+export function getCartWhatsAppMessage(
+  items: Array<{ nombre: string; cantidad: number; precio: number; variacionNombre?: string | null }>
+): string {
   let message = '¡Hola! Quisiera hacer el siguiente pedido:\n\n';
   let total = 0;
 
   items.forEach((item, i) => {
     const subtotal = item.precio * item.cantidad;
     total += subtotal;
-    message += `${i + 1}. *${item.nombre}*\n   Cant: ${item.cantidad} × ${formatCurrency(item.precio)} = ${formatCurrency(subtotal)}\n\n`;
+    const nombreCompleto = item.variacionNombre
+      ? `${item.nombre} — ${item.variacionNombre}`
+      : item.nombre;
+    message += `${i + 1}. *${nombreCompleto}*\n   Cant: ${item.cantidad} × ${formatCurrency(item.precio)} = ${formatCurrency(subtotal)}\n\n`;
   });
 
   message += `──────────────\n💵 *TOTAL: ${formatCurrency(total)}*\n\n¿Podrían confirmar disponibilidad y forma de pago? ¡Gracias!`;

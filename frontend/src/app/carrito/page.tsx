@@ -14,7 +14,8 @@ export default function CarritoPage() {
     items.map((item) => ({
       nombre: item.producto.nombre,
       cantidad: item.cantidad,
-      precio: item.producto.precioMinorista,
+      precio: item.precioEfectivo,
+      variacionNombre: item.variacion?.nombre ?? null,
     }))
   );
   const whatsappUrl = getWhatsAppUrl(CONTACT.whatsapp, whatsappMsg);
@@ -38,7 +39,7 @@ export default function CarritoPage() {
         {/* Items */}
         <div className="lg:col-span-2 space-y-4">
           {items.map((item) => (
-            <div key={item.producto.id} className="card p-4 flex gap-4">
+            <div key={`${item.producto.id}-${item.variacion?.id ?? 'base'}`} className="card p-4 flex gap-4">
               <Link href={`/producto/${item.producto.slug}`} className="w-24 h-24 rounded-xl overflow-hidden shrink-0">
                 <img src={getImageUrl(item.producto.imagenes?.[0]?.url)} alt={item.producto.nombre}
                      className="w-full h-full object-cover" />
@@ -47,22 +48,27 @@ export default function CarritoPage() {
                 <Link href={`/producto/${item.producto.slug}`}>
                   <h3 className="font-bold text-navy-600 text-sm line-clamp-1 hover:text-primary-600 transition-colors">{item.producto.nombre}</h3>
                 </Link>
+                {item.variacion && (
+                  <span className="inline-block mt-1 text-xs bg-primary-50 text-primary-700 border border-primary-200 rounded-full px-2 py-0.5 font-medium">
+                    {item.variacion.nombre}
+                  </span>
+                )}
                 <p className="text-xs text-slate-500 mt-0.5">{item.producto.categoriaNombre} • {item.producto.marca}</p>
-                <p className="text-lg font-extrabold text-navy-600 mt-2">{formatCurrency(item.producto.precioMinorista)}</p>
+                <p className="text-lg font-extrabold text-navy-600 mt-2">{formatCurrency(item.precioEfectivo)}</p>
               </div>
               <div className="flex flex-col items-end justify-between">
-                <button onClick={() => removeItem(item.producto.id)}
+                <button onClick={() => removeItem(item.producto.id, item.variacion?.id ?? null)}
                         className="p-2 text-slate-400 hover:text-red-500 transition-colors">
                   <FiTrash2 size={18} />
                 </button>
                 <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden">
-                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad - 1)}
+                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad - 1, item.variacion?.id ?? null)}
                           className="p-1.5 hover:bg-slate-50"><FiMinus size={14} /></button>
                   <span className="px-3 text-sm font-bold">{item.cantidad}</span>
-                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad + 1)}
+                  <button onClick={() => updateQuantity(item.producto.id, item.cantidad + 1, item.variacion?.id ?? null)}
                           className="p-1.5 hover:bg-slate-50"><FiPlus size={14} /></button>
                 </div>
-                <p className="text-sm font-bold text-primary-600">{formatCurrency(item.producto.precioMinorista * item.cantidad)}</p>
+                <p className="text-sm font-bold text-primary-600">{formatCurrency(item.precioEfectivo * item.cantidad)}</p>
               </div>
             </div>
           ))}
@@ -74,9 +80,13 @@ export default function CarritoPage() {
             <h2 className="font-bold text-navy-600 text-lg mb-4">Resumen del Pedido</h2>
             <div className="space-y-3 text-sm">
               {items.map((item) => (
-                <div key={item.producto.id} className="flex justify-between text-slate-600">
-                  <span className="truncate mr-2">{item.producto.nombre} x{item.cantidad}</span>
-                  <span className="font-medium shrink-0">{formatCurrency(item.producto.precioMinorista * item.cantidad)}</span>
+                <div key={`${item.producto.id}-${item.variacion?.id ?? 'base'}`} className="flex justify-between text-slate-600">
+                  <span className="truncate mr-2">
+                    {item.producto.nombre}
+                    {item.variacion && <span className="text-primary-600"> — {item.variacion.nombre}</span>}
+                    {' '}x{item.cantidad}
+                  </span>
+                  <span className="font-medium shrink-0">{formatCurrency(item.precioEfectivo * item.cantidad)}</span>
                 </div>
               ))}
             </div>

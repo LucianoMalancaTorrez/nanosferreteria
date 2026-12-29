@@ -1,15 +1,18 @@
 package com.nanosweb.ferreteria.service;
 
 import com.nanosweb.ferreteria.dto.request.ProductoRequest;
+import com.nanosweb.ferreteria.dto.request.VariacionRequest;
 import com.nanosweb.ferreteria.dto.response.PageResponse;
 import com.nanosweb.ferreteria.dto.response.ProductoResponse;
 import com.nanosweb.ferreteria.exception.ResourceNotFoundException;
 import com.nanosweb.ferreteria.model.Categoria;
 import com.nanosweb.ferreteria.model.ImagenProducto;
 import com.nanosweb.ferreteria.model.Producto;
+import com.nanosweb.ferreteria.model.VariacionProducto;
 import com.nanosweb.ferreteria.repository.CategoriaRepository;
 import com.nanosweb.ferreteria.repository.ProductoRepository;
 import com.nanosweb.ferreteria.repository.ImagenProductoRepository;
+import com.nanosweb.ferreteria.repository.VariacionProductoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -23,6 +26,8 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.text.Normalizer;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,6 +38,7 @@ public class ProductoService {
     private final ProductoRepository productoRepository;
     private final CategoriaRepository categoriaRepository;
     private final ImagenProductoRepository imagenProductoRepository;
+    private final VariacionProductoRepository variacionProductoRepository;
     private final ImagenService imagenService;
 
     public PageResponse<ProductoResponse> findAll(Long categoriaId, String marca,
@@ -133,6 +139,25 @@ public class ProductoService {
                 .build();
 
         producto = productoRepository.save(producto);
+
+        // Guardar variaciones si se especificaron
+        if (request.getVariaciones() != null && !request.getVariaciones().isEmpty()) {
+            for (int i = 0; i < request.getVariaciones().size(); i++) {
+                VariacionRequest vr = request.getVariaciones().get(i);
+                VariacionProducto variacion = VariacionProducto.builder()
+                        .nombre(vr.getNombre())
+                        .precioMinorista(vr.getPrecioMinorista())
+                        .precioMayorista(vr.getPrecioMayorista())
+                        .stock(vr.getStock() != null ? vr.getStock() : 0)
+                        .sku(vr.getSku())
+                        .activo(vr.getActivo() != null ? vr.getActivo() : true)
+                        .orden(vr.getOrden() != null ? vr.getOrden() : i)
+                        .build();
+                producto.addVariacion(variacion);
+            }
+            variacionProductoRepository.saveAll(producto.getVariaciones());
+        }
+
         return toResponse(producto);
     }
 
@@ -157,8 +182,64 @@ public class ProductoService {
         producto.setActivo(request.getActivo());
         producto.setDestacado(request.getDestacado());
 
+        // Actualizar variaciones
+        syncVariaciones(producto, request.getVariaciones());
+
         producto = productoRepository.save(producto);
         return toResponse(producto);
+    }
+
+    /**
+     * Sincroniza las variaciones del producto:
+     * - Variaciones con id existente → se actualizan
+     * - Variaciones sin id → se crean como nuevas
+     * - Variaciones que ya no están en la lista → se eliminan (orphanRemoval)
+     */
+    private void syncVariaciones(Producto producto, List<VariacionRequest> varRequests) {
+        if (varRequests == null) return;
+
+        // IDs que llegan en la request (solo los que vienen con id, es decir, los existentes)
+        Set<Long> idsEnviados = varRequests.stream()
+                .filter(vr -> vr.getId() != null)
+                .map(VariacionRequest::getId)
+                .collect(Collectors.toSet());
+
+        // Eliminar las variaciones que ya no están
+        List<VariacionProducto> aEliminar = producto.getVariaciones().stream()
+                .filter(v -> !idsEnviados.contains(v.getId()))
+                .toList();
+        aEliminar.forEach(producto::removeVariacion);
+
+        // Actualizar existentes o agregar nuevas
+        Map<Long, VariacionProducto> existentesPorId = producto.getVariaciones().stream()
+                .collect(Collectors.toMap(VariacionProducto::getId, v -> v));
+
+        for (int i = 0; i < varRequests.size(); i++) {
+            VariacionRequest vr = varRequests.get(i);
+            if (vr.getId() != null && existentesPorId.containsKey(vr.getId())) {
+                // Actualizar existente
+                VariacionProducto existing = existentesPorId.get(vr.getId());
+                existing.setNombre(vr.getNombre());
+                existing.setPrecioMinorista(vr.getPrecioMinorista());
+                existing.setPrecioMayorista(vr.getPrecioMayorista());
+                existing.setStock(vr.getStock() != null ? vr.getStock() : 0);
+                existing.setSku(vr.getSku());
+                existing.setActivo(vr.getActivo() != null ? vr.getActivo() : true);
+                existing.setOrden(vr.getOrden() != null ? vr.getOrden() : i);
+            } else {
+                // Nueva variación
+                VariacionProducto nueva = VariacionProducto.builder()
+                        .nombre(vr.getNombre())
+                        .precioMinorista(vr.getPrecioMinorista())
+                        .precioMayorista(vr.getPrecioMayorista())
+                        .stock(vr.getStock() != null ? vr.getStock() : 0)
+                        .sku(vr.getSku())
+                        .activo(vr.getActivo() != null ? vr.getActivo() : true)
+                        .orden(vr.getOrden() != null ? vr.getOrden() : i)
+                        .build();
+                producto.addVariacion(nueva);
+            }
+        }
     }
 
     @Transactional
@@ -215,6 +296,21 @@ public class ProductoService {
                 .sorted((a, b) -> a.getOrden().compareTo(b.getOrden()))
                 .collect(Collectors.toList());
 
+        List<ProductoResponse.VariacionResponse> variaciones = p.getVariaciones().stream()
+                .map(v -> ProductoResponse.VariacionResponse.builder()
+                        .id(v.getId())
+                        .nombre(v.getNombre())
+                        .precioMinorista(v.getPrecioMinorista())
+                        .precioMayorista(v.getPrecioMayorista())
+                        .stock(v.getStock())
+                        .sku(v.getSku())
+                        .activo(v.getActivo())
+                        .orden(v.getOrden())
+                        .build())
+                .filter(v -> Boolean.TRUE.equals(v.getActivo()))
+                .sorted((a, b) -> a.getOrden().compareTo(b.getOrden()))
+                .collect(Collectors.toList());
+
         return ProductoResponse.builder()
                 .id(p.getId())
                 .nombre(p.getNombre())
@@ -232,6 +328,7 @@ public class ProductoService {
                 .activo(p.getActivo())
                 .destacado(p.getDestacado())
                 .imagenes(imagenes)
+                .variaciones(variaciones)
                 .createdAt(p.getCreatedAt())
                 .updatedAt(p.getUpdatedAt())
                 .build();
