@@ -13,7 +13,7 @@ pedidos de cotización, blog y panel de administración. Proyecto personal.
 | Publicación | Firebase Hosting (plan gratuito Spark) |
 
 La primera versión usaba Java 21 + Spring Boot y una base SQL. Se migró a Firebase para no depender
-de un servidor pago; ese código queda en la rama `respaldo-java`.
+de un servidor pago; ese código queda en el historial del repositorio.
 
 ## Decisiones de diseño
 
